@@ -19,15 +19,7 @@ An OpenCore EFI configuration for the Dell Inspiron 13Z 5323,
 | BIOS | A18 |
 
 ## macOS Compatibility
-
-| macOS Version | Status |
-|---|---|
-| macOS Catalina | Untested |
-| macOS Big Sur | Untested |
-| macOS Monterey | Untested |
-| macOS Ventura | Untested |
-| macOS Sonoma | Untested |
-| macOS Sequoia | Boots successfully |
+- Only Sequoia can support atm, old versions have issues when using this EFI
 
 ## Hardware Compatibility
 
