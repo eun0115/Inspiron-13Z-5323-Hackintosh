@@ -14,7 +14,7 @@ An OpenCore EFI configuration for the Dell Inspiron 13Z 5323,
 | Storage | 120GB SATA SSD |
 | Wi-Fi | Intel Centrino Wireless-N 2230 |
 | Ethernet | Qualcomm AR8162 |
-| Audio | Cirrus Logic |
+| Audio | Cirrus Logic CS4213 |
 | Touchpad | Alps |
 | BIOS | A18 |
 
@@ -36,8 +36,8 @@ An OpenCore EFI configuration for the Dell Inspiron 13Z 5323,
 | Component | Status | Remarks |
 |---|---|---|
 | CPU | ✅ | Detected |
-| Intel HD 4000 | ⚠️ | Requires OCLP root patches on Sequoia |
-| Graphics Acceleration | ⚠️ | Legacy graphics support |
+| Intel HD 4000 | ⚠️ | OCLP Patches REQUIRED |
+| Graphics Acceleration | ⚠️ | Metal 2, OCLP Patches REQUIRED |
 | Internal Display | ✅ | Working |
 | Brightness Control | ❓ | Needs testing |
 | HDMI Output | ❓ | Needs testing |
@@ -56,7 +56,7 @@ An OpenCore EFI configuration for the Dell Inspiron 13Z 5323,
 
 | Component | Status | Remarks |
 |---|---|---|
-| Internal Speakers | ❓ | Needs testing |
+| Internal Speakers | ✅ | Working |
 | Headphone Jack | ❓ | Needs testing |
 | Internal Microphone | ❓ | Needs testing |
 
