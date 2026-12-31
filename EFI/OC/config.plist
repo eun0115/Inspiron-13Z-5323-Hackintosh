@@ -1157,7 +1157,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>-v debug=0x100 keepsyms=1 ipc_control_port_options=0 -itlawdloff -itlwmrfkillpower -btlfxboardid -btlfxallowanyaddr</string>
+				<string>-v debug=0x100 keepsyms=1 ipc_control_port_options=0 -itlawdloff -itlwmrfkillpower -btlfxboardid -btlfxallowanyaddr -iosd3v3 -rtsxnopm</string>
 				<key>csr-active-config</key>
 				<data>
 				AwoAAA==
