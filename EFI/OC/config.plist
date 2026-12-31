@@ -528,13 +528,13 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>VoodooHDA.kext</string>
+				<string>VoodooHDA_BL.kext</string>
 				<key>Comment</key>
-				<string>Cirrus Logic CS4213 HDA audio (AppleALC CS4213 fails on Sequoia 15.6)</string>
+				<string>Cirrus Logic CS4213 HDA audio (VoodooHDA 3.7.1 with embedded IOAudioFamily)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
-				<string>Contents/MacOS/VoodooHDA</string>
+				<string>Contents/MacOS/VoodooHDA_BL</string>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
@@ -865,7 +865,7 @@
 				<key>MinKernel</key>
 				<string></string>
 				<key>Strategy</key>
-				<string>Exclude</string>
+				<string>Disable</string>
 			</dict>
 		</array>
 		<key>Emulate</key>
