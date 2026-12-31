@@ -852,6 +852,42 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
+				<string>VoodooPS2Controller.kext/Contents/PlugIns/VoodooInput.kext</string>
+				<key>Comment</key>
+				<string>Magic Trackpad 2 multitouch backend for VoodooPS2Trackpad</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/VoodooInput</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Trackpad.kext</string>
+				<key>Comment</key>
+				<string>ALPS V5 Dolphin multitouch trackpad (with Kernel -> Patch fixing interruptOccurred sync race)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/VoodooPS2Trackpad</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
 				<string>VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Mouse.kext</string>
 				<key>Comment</key>
 				<string></string>
@@ -952,6 +988,78 @@
 				<key>Replace</key>
 				<data>
 				McDDkJCQkJCQkJCQkJCQkA==
+				</data>
+				<key>ReplaceMask</key>
+				<data>
+				</data>
+				<key>Skip</key>
+				<integer>0</integer>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>Base</key>
+				<string></string>
+				<key>Comment</key>
+				<string>VoodooPS2Trackpad 2.3.8: fix ALPS V5 Dolphin interruptOccurred race and bad-sync drop loop</string>
+				<key>Count</key>
+				<integer>1</integer>
+				<key>Enabled</key>
+				<true/>
+				<key>Find</key>
+				<data>
+				VUiJ5UiJ+YuHXAEAAEyNFAdJgcKcAAAAg79kAQAAAHUDQYgySI25nAAAAMaBRQUAAAAPt4HEBAAAPQAIAAB0MkGKEoDiyID6CHUni4FkAQAASIP4Aw+EIwEAAI1QAYmRZAEAAEGINAK4AQAAAOkgAQAAgLnQBAAAAHkY
+				</data>
+				<key>Identifier</key>
+				<string>as.acidanthera.voodoo.driver.PS2Trackpad</string>
+				<key>Limit</key>
+				<integer>0</integer>
+				<key>Mask</key>
+				<data>
+				</data>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>Replace</key>
+				<data>
+				i4dcAQAASI2UB5wAAADGh0UFAAAAi49kAQAAhcl1GUGI8EQih8cEAABEOofGBAAAdAa4AQAAAMNAiDQK/8E7j0gFAABzDImPZAEAALgBAAAAw8eHZAEAAAAAAAAByD3AAAAAcgUtwAAAADuHYAEAAHQGiYdcAQAAMcDD
+				</data>
+				<key>ReplaceMask</key>
+				<data>
+				</data>
+				<key>Skip</key>
+				<integer>0</integer>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>Base</key>
+				<string></string>
+				<key>Comment</key>
+				<string>VoodooPS2Trackpad 2.3.8: prevent ALPS packetReady from clobbering _packetByteCount</string>
+				<key>Count</key>
+				<integer>1</integer>
+				<key>Enabled</key>
+				<true/>
+				<key>Find</key>
+				<data>
+				x4NkAQAAAAAAAImDYAEAAA==
+				</data>
+				<key>Identifier</key>
+				<string>as.acidanthera.voodoo.driver.PS2Trackpad</string>
+				<key>Limit</key>
+				<integer>0</integer>
+				<key>Mask</key>
+				<data>
+				</data>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>Replace</key>
+				<data>
+				kJCQkJCQkJCQkImDYAEAAA==
 				</data>
 				<key>ReplaceMask</key>
 				<data>
