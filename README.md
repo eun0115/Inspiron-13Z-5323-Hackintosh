@@ -76,8 +76,8 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Component | Status | Remarks |
 |---|---|---|
 | Battery Indicator | ✅ | Accurate (`SMCBatteryManager.kext` + `ECEnabler.kext`) |
-| Sleep | ✅ | Working |
-| Wake | ✅ | Working (wakes via keyboard/touchpad or power button) |
+| Sleep | ✅ | Working (full S3 sleep with pulsing power LED; takes ~15s `darkwakelinger` on AC after disabling `powernap`/`womp`) |
+| Wake | ⚠️ | Wakes cleanly via Power Button (or opening lid); PS/2 keyboard/touchpad do not wake from S3 |
 | Shutdown | ✅ | Working |
 | Restart | ✅ | Working |
 
@@ -85,9 +85,9 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 
 1. **Graphics Acceleration**: Run **OCLP** / **OCLP-X** → **Post-Install Root Patch** → **Start Root Patching** and reboot. *(Do **not** use "Build and Install OpenCore" — keep this custom EFI.)*
 2. **Wi-Fi**: Works natively in macOS Sequoia's menu bar and System Settings via `ForbiddenItlwm.kext` (no HeliPort required). Make sure Dell's hardware Wi-Fi kill switch (`Fn + F2`) is toggled ON. `PowerTimeoutKernelPanic` is disabled so Sequoia's Skywalk `netagent` remains enabled.
-3. **Sleep Tuning**: Run once in Terminal:
+3. **Sleep Tuning**: Run once in Terminal (disables DarkWake / `powernap` so real S3 sleep engages cleanly):
    ```bash
-   sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 proximitywake 0 tcpkeepalive 0
+   sudo pmset -a powernap 0 womp 0 hibernatemode 0 standby 0 autopoweroff 0 proximitywake 0 tcpkeepalive 0 ttyskeepawake 0
    ```
 4. **SATA SSD Performance**: `SetApfsTrimTimeout` is set to `0` and `ThirdPartyDrives` to `false` to prevent macOS APFS TRIM stalls on the DRAM-less Transcend SATA SSD.
 5. **Thermal / GPU Optimization (Recommended on HD 4000)**: Enable **System Settings → Accessibility → Display → Reduce transparency** and use a static wallpaper to cut `WindowServer` / Intel HD 4000 load on Sequoia. You can monitor live CPU temperatures from `SMCProcessor.kext` with [Stats](https://github.com/exelban/stats).
