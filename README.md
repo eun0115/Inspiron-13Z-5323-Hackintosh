@@ -69,7 +69,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | ALPS V5 Touchpad | ⚠️ | Working in PS/2 mouse mode (`VoodooPS2Mouse.kext` — smooth cursor & left/right buttons; no multitouch gestures) |
 | USB 2.0 / USB 3.0 | ✅ | Fully mapped with hardware-specific `UTBMap.kext` (`EHC1`, `EHC2`, `XHC`) |
 | Webcam | ✅ | Working (mapped on internal USB `EHC2/PRT1`) |
-| SD Card Reader | ✅ | Working as native Built-in SD Card Reader (`RealtekCardReader.kext` v0.9.8 + `RealtekCardReaderFriend.kext` v1.0.5 for Realtek RTS5129 `0BDA:0129`) |
+| SD Card Reader | ✅ | Working as native Built-in SD Card Reader (`RealtekCardReader.kext` v0.9.8 + `RealtekCardReaderFriend.kext` v1.0.5 + `-iosd3v3 -rtsxnopm` for Realtek RTS5129 `0BDA:0129`) |
 
 ### Power Management
 
@@ -77,7 +77,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 |---|---|---|
 | Battery Indicator | ✅ | Accurate (`SMCBatteryManager.kext` + `ECEnabler.kext`) |
 | Sleep | ✅ | Working |
-| Wake | ⚠️ | Needs Power Button to wake |
+| Wake | ✅ | Working (wakes via keyboard/touchpad or power button) |
 | Shutdown | ✅ | Working |
 | Restart | ✅ | Working |
 
