@@ -40,7 +40,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Graphics Acceleration | ⚠️ | Metal 2 (1536 MB VRAM), OCLP / OCLP-X Root Patches required |
 | Internal Display | ✅ | Working (`1366x768`) |
 | Brightness Control | ✅ | `SSDT-PNLF.aml` + `BrightnessKeys.kext` loaded |
-| HDMI Output | ❓ | Needs testing |
+| HDMI Output | ✅ | Working (video + audio via Intel HD 4000 / `VoodooHDA_BL.kext` Codec #3) |
 | CPU Power Management | ✅ | Custom `SSDT-PM.aml` (`\_PR.CPU0`..`CPU3`, 800–1800 MHz) + `AppleIntelCPUPowerManagement` + `ASPP-Override.kext` (`ACPI_SMC_PlatformPlugin` with `MacBookAir4,2` 17W ULV CPU/GPU stepper & `ringFreqTables`, fixes 800 MHz Sequoia lock and enables `C7` idle + PCIe ASPM) |
 
 ### Connectivity
@@ -59,6 +59,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Internal Speakers | ✅ | Working (`VoodooHDA_BL.kext` v3.7.1 with CS4213 `NodesToPatch` + `layout-id = 28` for EAPD verb) |
 | Headphone Jack | ✅ | Working (auto-switches with internal speakers via shared DAC `nid=2`) |
 | Internal Microphone | ✅ | Working (`VoodooHDA_BL.kext` v3.7.1 via stereo digital mic `nid=8` + external mic `nid=6` on ADC `nid=3`, `iGain=90`) |
+| HDMI Audio | ✅ | Working (`VoodooHDA_BL.kext` v3.7.1 Intel HDMI Codec #3 `8086:2806`) |
 
 ### Peripherals
 
