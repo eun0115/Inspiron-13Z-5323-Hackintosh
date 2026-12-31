@@ -48,9 +48,9 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Component | Status | Remarks |
 |---|---|---|
 | Ethernet | ✅ | Working (`AtherosE2200Ethernet.kext`) |
-| Wi-Fi | ✅ | Working via `itlwm.kext` v2.3.0 + [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) (ensure `Fn + F2` hardware switch is enabled) |
+| Wi-Fi | ✅ | Working **natively** via `ForbiddenItlwm.kext` (`0.8.0-alpha.2`, Sequoia native on stock `IO80211Family`/`IOSkywalkFamily` — no HeliPort or OCLP Wi-Fi root patches needed; includes OpenCore `Kernel -> Patch` keeping BSD MAC synced with `iwn-2030` hardware + `-itlawdloff -itlwmrfkillpower`) |
 | Bluetooth | ❌ | Disabled (not configured; previously caused bootloops) |
-| AirDrop | ❌ | Not supported with Intel Wi-Fi (`itlwm`) |
+| AirDrop | ❌ | Not supported on Intel Centrino Wireless-N 2230 (`iwn` 2.4 GHz card) |
 
 ### Audio
 
@@ -84,7 +84,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 ## Post-Install Notes
 
 1. **Graphics Acceleration**: Run **OCLP** / **OCLP-X** → **Post-Install Root Patch** → **Start Root Patching** and reboot. *(Do **not** use "Build and Install OpenCore" — keep this custom EFI.)*
-2. **Wi-Fi**: Install [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) into `/Applications` (and add it to Login Items) to manage Wi-Fi networks via `itlwm.kext`. Make sure Dell's hardware Wi-Fi kill switch (`Fn + F2`) is toggled ON.
+2. **Wi-Fi**: Works natively in macOS Sequoia's menu bar and System Settings via `ForbiddenItlwm.kext` (no HeliPort required). Make sure Dell's hardware Wi-Fi kill switch (`Fn + F2`) is toggled ON. `PowerTimeoutKernelPanic` is disabled so Sequoia's Skywalk `netagent` remains enabled.
 3. **Sleep Tuning**: Run once in Terminal:
    ```bash
    sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 proximitywake 0 tcpkeepalive 0
@@ -97,7 +97,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 The following unused or incompatible components were removed from this EFI to improve boot speed and stability:
 
 - **`AppleALC.kext`**: Replaced with `VoodooHDA_BL.kext` v3.7.1 (with `AppleHDAController` disabled in `Kernel -> Block` and custom `NodesToPatch` for `nid=4`/`nid=5`/`nid=6`/`nid=8` so Speakers/Headphones share DAC `nid=2` and Internal Digital Mic/External Mic share ADC `nid=3`), as AppleALC's legacy CS4213 binary patches fail against Sequoia 15.6's `AppleHDA 600.2`.
-- **`AirportItlwm.kext`, `IOSkywalkFamily.kext`, `IO80211FamilyLegacy.kext` (`AirPortBrcmNIC.kext`), and `IOSkywalkFamily` Kernel Block**: Replaced with `itlwm.kext` + HeliPort because Sequoia's wireless stack requires OCLP Modern Wireless framework patches that `OCLP-X` does not apply for Intel cards.
+- **`itlwm.kext`, legacy `AirportItlwm.kext`, `IOSkywalkFamily.kext`, `IO80211FamilyLegacy.kext`, and `IOSkywalkFamily` Kernel Block**: Replaced with native Sequoia **`ForbiddenItlwm.kext` (`0.8.0-alpha.2`)**, which runs directly on stock macOS Sequoia `IO80211Family` + `IOSkywalkFamily` without OCLP Modern Wireless root patches or HeliPort. Includes a targeted `Kernel -> Patch` on `AirportItlwm::setHardwareAddress` so macOS Sequoia's MAC randomization cannot desync BSD `en4` from the `iwn-2030` hardware RX filter.
 - **`VoodooI2C.kext` (`VoodooI2CServices`, `VoodooGPIO`, `VoodooInput`), `AlpsHID.kext`, and `-vi2c-force-polling`**: Removed because the Inspiron 13Z 5323 uses a PS/2 touchpad (`DLL055B`), not I2C.
 - **`VoodooPS2Trackpad.kext` and `VoodooInput.kext`**: Removed because `ApplePS2ALPSGlidePoint` drops bare PS/2 packets on ALPS V5 Dolphin hardware, causing cursor freezes and unresponsive physical buttons. Replaced by `VoodooPS2Mouse.kext`.
 - **`SMCDellSensors.kext`, `SMCLightSensor.kext`, and `SMCSuperIO.kext`**: Removed (`SMCDellSensors` causes Dell SMM boot stalls, `SMCSuperIO` is desktop-only, and this laptop has no ambient light sensor).
@@ -113,7 +113,7 @@ The following unused or incompatible components were removed from this EFI to im
 
 - [Acidanthera](https://github.com/acidanthera)
 - [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) / [OCLP-X](https://github.com/JeoJay127/OCLP-X)
-- [OpenIntelWireless](https://github.com/OpenIntelWireless) (`itlwm` & `HeliPort`)
+- [OpenIntelWireless](https://github.com/OpenIntelWireless) (`itlwm`) & [retropineaple/ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) (native Sequoia Wi-Fi)
 - [CloverHackyColor/VoodooHDA](https://github.com/CloverHackyColor/VoodooHDA) (`VoodooHDA_BL` v3.7.1)
 - [USBToolBox](https://github.com/USBToolBox)
 - [Dortania](https://dortania.github.io/)

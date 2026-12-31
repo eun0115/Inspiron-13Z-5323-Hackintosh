@@ -510,24 +510,6 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>itlwm.kext</string>
-				<key>Comment</key>
-				<string>Intel Centrino Wireless-N 2230 fallback (disabled while testing ForbiddenItlwm)</string>
-				<key>Enabled</key>
-				<false/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/itlwm</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string></string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>Any</string>
-				<key>BundlePath</key>
 				<string>VoodooHDA_BL.kext</string>
 				<key>Comment</key>
 				<string>Cirrus Logic CS4213 HDA audio (VoodooHDA 3.7.1 with CS4213 NodesToPatch)</string>
