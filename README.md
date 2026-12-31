@@ -1,34 +1,34 @@
 # Dell Inspiron 13Z 5323 Hackintosh
 
-An OpenCore EFI configuration for the Dell Inspiron 13Z 5323,
+An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only setup, tested on **macOS Sequoia**).
 
 ## Hardware Specifications
 
 | Component | Specification |
 |---|---|
 | Model | Dell Inspiron 13Z 5323 |
-| Processor | Intel Core i3-3217U |
-| Architecture | Ivy Bridge |
-| Graphics | Intel HD Graphics 4000 |
+| Processor | Intel Core i3-3217U (Ivy Bridge, 2C/4T, 1.8 GHz) |
+| Chipset | Intel HM77 |
+| Graphics | Intel HD Graphics 4000 (`8086:0166`, 1366x768) |
 | RAM | 16GB DDR3 |
-| Storage | 120GB SATA SSD |
-| Wi-Fi | Intel Centrino Wireless-N 2230 |
-| Ethernet | Qualcomm AR8162 |
-| Audio | Cirrus Logic CS4213 |
-| Touchpad | Alps |
-| BIOS | A18 |
+| Storage | Transcend TS120GSSD220S 120GB SATA SSD |
+| Wi-Fi | Intel Centrino Wireless-N 2230 (`8086:0887`) |
+| Bluetooth | Intel Centrino Bluetooth (`8087:07DA`) |
+| Ethernet | Qualcomm Atheros AR8162 (`1969:1090`) |
+| Audio | Cirrus Logic CS4213 (`1013:4213`, layout-id `28`) |
+| Touchpad | ALPS V5 Dolphin PS/2 (`DLL055B`) |
+| BIOS | A18 (UEFI, Secure Boot Disabled) |
 
 ## macOS Compatibility
-- Only Sequoia can support atm, old versions have issues when using this EFI
+- **macOS Sequoia (15.x)** — requires OpenCore Legacy Patcher (**OCLP** / **OCLP-X**) post-install root patches for Intel HD 4000 graphics acceleration.
 
 ## Hardware Compatibility
 
 ### Legend
 
 - ✅ Working
-- ❌ Not Working
-- ⚠️ Partially Working
-- 🔄 In Progress
+- ❌ Not Working / Unsupported
+- ⚠️ Partially Working / Requires Post-Install Step
 - ❓ Untested
 
 ### Processor and Graphics
@@ -36,27 +36,27 @@ An OpenCore EFI configuration for the Dell Inspiron 13Z 5323,
 | Component | Status | Remarks |
 |---|---|---|
 | CPU | ✅ | Detected |
-| Intel HD 4000 | ⚠️ | OCLP Patches REQUIRED |
-| Graphics Acceleration | ⚠️ | Metal 2, OCLP Patches REQUIRED |
-| Internal Display | ✅ | Working |
-| Brightness Control | ❓ | Needs testing |
+| Intel HD 4000 | ⚠️ | Working with OCLP / OCLP-X Post-Install Root Patches |
+| Graphics Acceleration | ⚠️ | Metal 2 (1536 MB VRAM), OCLP / OCLP-X Root Patches required |
+| Internal Display | ✅ | Working (`1366x768`) |
+| Brightness Control | ✅ | `SSDT-PNLF.aml` + `BrightnessKeys.kext` loaded |
 | HDMI Output | ❓ | Needs testing |
-| CPU Power Management | 🔄 | Under investigation |
+| CPU Power Management | ✅ | Custom `SSDT-PM.aml` (`\_PR.CPU0`..`CPU3`, 800–1800 MHz) + `AppleIntelCPUPowerManagement` |
 
 ### Connectivity
 
 | Component | Status | Remarks |
 |---|---|---|
-| Ethernet | ✅ | Working |
-| Wi-Fi | ❌ | Centrino N-2230 cannot enable Wi-Fi |
-| Bluetooth | ❌ | Bootloops when enabled |
-| AirDrop | ❓ | Needs testing |
+| Ethernet | ✅ | Working (`AtherosE2200Ethernet.kext`) |
+| Wi-Fi | ✅ | Working via `itlwm.kext` v2.3.0 + [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) (ensure `Fn + F2` hardware switch is enabled) |
+| Bluetooth | ❌ | Disabled (not configured; previously caused bootloops) |
+| AirDrop | ❌ | Not supported with Intel Wi-Fi (`itlwm`) |
 
 ### Audio
 
 | Component | Status | Remarks |
 |---|---|---|
-| Internal Speakers | ✅ | Working |
+| Internal Speakers | ✅ | Working (`AppleALC.kext`, `layout-id = 28`) |
 | Headphone Jack | ❓ | Needs testing |
 | Internal Microphone | ❓ | Needs testing |
 
@@ -64,33 +64,54 @@ An OpenCore EFI configuration for the Dell Inspiron 13Z 5323,
 
 | Component | Status | Remarks |
 |---|---|---|
-| Keyboard | ✅ | Works OOTB |
-| Alps Touchpad | ✅ | Needs tweaking |
-| USB 2.0 | ✅ | Working |
-| USB 3.0 | ✅ | Working |
-| Webcam | ❓ | Needs testing |
-| SD Card Reader | ❓ | Needs testing |
+| Keyboard | ✅ | Working (`VoodooPS2Keyboard.kext`) |
+| ALPS V5 Touchpad | ⚠️ | Working in PS/2 mouse mode (`VoodooPS2Mouse.kext` — smooth cursor & left/right buttons; no multitouch gestures) |
+| USB 2.0 / USB 3.0 | ✅ | Fully mapped with hardware-specific `UTBMap.kext` (`EHC1`, `EHC2`, `XHC`) |
+| Webcam | ❓ | Mapped on internal USB (`EHC2/PRT1`), needs testing |
+| SD Card Reader | ❓ | Realtek USB2.0-CRW (`0BDA:0129`) on internal USB, needs testing |
 
 ### Power Management
 
 | Component | Status | Remarks |
 |---|---|---|
-| Battery Indicator | ✅ | Accurate |
+| Battery Indicator | ✅ | Accurate (`SMCBatteryManager.kext` + `ECEnabler.kext`) |
 | Sleep | ✅ | Working |
-| Wake | ⚠️ | Need Power Button to wake |
+| Wake | ⚠️ | Needs Power Button to wake |
 | Shutdown | ✅ | Working |
 | Restart | ✅ | Working |
 
+## Post-Install Notes
+
+1. **Graphics Acceleration**: Run **OCLP** / **OCLP-X** → **Post-Install Root Patch** → **Start Root Patching** and reboot. *(Do **not** use "Build and Install OpenCore" — keep this custom EFI.)*
+2. **Wi-Fi**: Install [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) into `/Applications` (and add it to Login Items) to manage Wi-Fi networks via `itlwm.kext`. Make sure Dell's hardware Wi-Fi kill switch (`Fn + F2`) is toggled ON.
+3. **Sleep Tuning**: Run once in Terminal:
+   ```bash
+   sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 proximitywake 0 tcpkeepalive 0
+   ```
+4. **SATA SSD Performance**: `SetApfsTrimTimeout` is set to `0` and `ThirdPartyDrives` to `false` to prevent macOS APFS TRIM stalls on the DRAM-less Transcend SATA SSD.
+
+## Removed / Disabled Components
+
+The following unused or incompatible components were removed from this EFI to improve boot speed and stability:
+
+- **`AirportItlwm.kext`, `IOSkywalkFamily.kext`, `IO80211FamilyLegacy.kext` (`AirPortBrcmNIC.kext`), and `IOSkywalkFamily` Kernel Block**: Replaced with `itlwm.kext` + HeliPort because Sequoia's wireless stack requires OCLP Modern Wireless framework patches that `OCLP-X` does not apply for Intel cards.
+- **`VoodooI2C.kext` (`VoodooI2CServices`, `VoodooGPIO`, `VoodooInput`), `AlpsHID.kext`, and `-vi2c-force-polling`**: Removed because the Inspiron 13Z 5323 uses a PS/2 touchpad (`DLL055B`), not I2C.
+- **`VoodooPS2Trackpad.kext` and `VoodooInput.kext`**: Removed because `ApplePS2ALPSGlidePoint` drops bare PS/2 packets on ALPS V5 Dolphin hardware, causing cursor freezes and unresponsive physical buttons. Replaced by `VoodooPS2Mouse.kext`.
+- **`SMCDellSensors.kext`, `SMCLightSensor.kext`, and `SMCSuperIO.kext`**: Removed (`SMCDellSensors` causes Dell SMM boot stalls, `SMCSuperIO` is desktop-only, and this laptop has no ambient light sensor).
+- **`UTBDefault.kext`**: Replaced with a hardware-specific `UTBMap.kext` mapped on this machine.
+
 ## Known Issues
 
-- Intel Centrino Wireless-N 2230 Wi-Fi cannot be enabled.
-- Intel HD 4000 requires legacy graphics patches on macOS Sequoia.
-- Hardware compatibility testing is still ongoing.
+- Intel HD 4000 requires OCLP / OCLP-X root patches on macOS Sequoia (re-run Post-Install Root Patch after macOS updates).
+- ALPS V5 Dolphin touchpad runs in basic PS/2 mouse mode (no multi-finger trackpad gestures).
+- Bluetooth and AirDrop are currently not enabled.
 
 ## Credits
 
 - [Acidanthera](https://github.com/acidanthera)
-- [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher)
+- [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) / [OCLP-X](https://github.com/JeoJay127/OCLP-X)
+- [OpenIntelWireless](https://github.com/OpenIntelWireless) (`itlwm` & `HeliPort`)
+- [USBToolBox](https://github.com/USBToolBox)
 - [Dortania](https://dortania.github.io/)
 - [serdeliuk](https://github.com/serdeliuk/13z-5323-hackint0sh)
 - [OpCore-Simplify](https://github.com/lzhoang2801/OpCore-Simplify)
