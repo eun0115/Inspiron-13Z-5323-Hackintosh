@@ -280,48 +280,28 @@
 					<key>Breakless PS2</key>
 					<array>
 						<string>;Items must be strings in the form of breaklessscan (in hex)</string>
-						<string>e01e;Dell Inspiron 13z F3 touchpad toggle is breakless</string>
-						<string>e06e;Translated F1 display mirror key</string>
 					</array>
 					<key>Custom ADB Map</key>
 					<array>
 						<string>;Items must be strings in the form of scanfrom=adbto (in hex)</string>
-						<string>e06e=70;Map Dell F1 (Win+P -&gt; e06e) to macOS Display Mirror (NX_KEYTYPE_VIDMIRROR)</string>
 					</array>
 					<key>Custom PS2 Map</key>
 					<array>
 						<string>;Items must be strings in the form of scanfrom=scanto (in hex)</string>
 						<string>e027=0;disable discrete fnkeys toggle</string>
 						<string>e028=0;disable discrete trackpad toggle</string>
-						<string>e01e=e037;Map Dell F3 (0xE01E) to VoodooPS2 touchpad toggle</string>
-						<string>e037=e01e;Prevent PrtSc from toggling touchpad</string>
 						<string>e008=0;Disable Dell F2 Wi-Fi scancode (otherwise mapped to Samsung BRIGHTNESS_UP)</string>
 					</array>
 					<key>HIDF12EjectDelay</key>
 					<integer>250</integer>
 					<key>LogScanCodes</key>
 					<integer>0</integer>
-					<key>Macro Inversion</key>
-					<array>
-						<string>;Convert Dell F1 (Win+P) macro into e06e (Display Mirror)</string>
-						<data>
-						//8CbgAAAAACWwEZ
-						</data>
-						<data>
-						//8C7gAAAAAC2wGZ
-						</data>
-						<data>
-						//8C7gAAAAABmQLb
-						</data>
-					</array>
 					<key>Make Application key into Apple Fn key</key>
 					<false/>
 					<key>Make Application key into right windows</key>
 					<true/>
 					<key>Make right modifier keys into Hangul and Hanja</key>
 					<false/>
-					<key>MaximumMacroTime</key>
-					<integer>35000000</integer>
 					<key>SleepPressTime</key>
 					<integer>0</integer>
 					<key>Swap capslock and left control</key>
