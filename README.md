@@ -41,7 +41,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Internal Display | ✅ | Working (`1366x768`) |
 | Brightness Control | ✅ | `SSDT-PNLF.aml` + `BrightnessKeys.kext` loaded |
 | HDMI Output | ❓ | Needs testing |
-| CPU Power Management | ✅ | Custom `SSDT-PM.aml` (`\_PR.CPU0`..`CPU3`, 800–1800 MHz) + `AppleIntelCPUPowerManagement` + `ASPP-Override.kext` (`ACPI_SMC_PlatformPlugin`, fixes 800 MHz Sequoia lock) |
+| CPU Power Management | ✅ | Custom `SSDT-PM.aml` (`\_PR.CPU0`..`CPU3`, 800–1800 MHz) + `AppleIntelCPUPowerManagement` + `ASPP-Override.kext` (`ACPI_SMC_PlatformPlugin` with `MacBookAir4,2` 17W ULV CPU/GPU stepper & `ringFreqTables`, fixes 800 MHz Sequoia lock and enables `C7` idle + PCIe ASPM) |
 
 ### Connectivity
 
@@ -89,6 +89,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
    sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 proximitywake 0 tcpkeepalive 0
    ```
 4. **SATA SSD Performance**: `SetApfsTrimTimeout` is set to `0` and `ThirdPartyDrives` to `false` to prevent macOS APFS TRIM stalls on the DRAM-less Transcend SATA SSD.
+5. **Thermal / GPU Optimization (Recommended on HD 4000)**: Enable **System Settings → Accessibility → Display → Reduce transparency** and use a static wallpaper to cut `WindowServer` / Intel HD 4000 load on Sequoia. You can monitor live CPU temperatures from `SMCProcessor.kext` with [Stats](https://github.com/exelban/stats).
 
 ## Removed / Disabled Components
 
