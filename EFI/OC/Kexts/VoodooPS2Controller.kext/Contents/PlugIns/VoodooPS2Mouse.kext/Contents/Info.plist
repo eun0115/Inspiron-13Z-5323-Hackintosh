@@ -59,7 +59,7 @@
 					<key>ButtonCount</key>
 					<integer>3</integer>
 					<key>DefaultResolution</key>
-					<integer>240</integer>
+					<integer>90</integer>
 					<key>DisableDevice</key>
 					<false/>
 					<key>FakeMiddleButton</key>
@@ -67,7 +67,7 @@
 					<key>ForceDefaultResolution</key>
 					<true/>
 					<key>ForceSetResolution</key>
-					<false/>
+					<true/>
 					<key>MiddleClickTime</key>
 					<integer>100000000</integer>
 					<key>MouseCount</key>
