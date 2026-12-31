@@ -57,8 +57,8 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Component | Status | Remarks |
 |---|---|---|
 | Internal Speakers | ✅ | Working (`VoodooHDA_BL.kext` v3.7.1 with CS4213 `NodesToPatch` + `layout-id = 28` for EAPD verb) |
-| Headphone Jack | ❓ | Needs testing |
-| Internal Microphone | ❓ | Needs testing |
+| Headphone Jack | ✅ | Working (auto-switches with internal speakers via shared DAC `nid=2`) |
+| Internal Microphone | 🔄 | Configured via `nid=7` (analog mic) + `nid=6` (external mic) on ADC `nid=3`, `iGain=90` |
 
 ### Peripherals
 

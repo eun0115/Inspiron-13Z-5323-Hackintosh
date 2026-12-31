@@ -77,9 +77,9 @@
 				<key>Rec</key>
 				<integer>95</integer>
 				<key>iGain</key>
-				<integer>0</integer>
+				<integer>90</integer>
 				<key>iMix</key>
-				<integer>95</integer>
+				<integer>0</integer>
 			</dict>
 			<key>NodesToPatch</key>
 			<array>
@@ -107,11 +107,33 @@
 					<key>Codec</key>
 					<integer>0</integer>
 					<key>Comment</key>
-					<string>CS4213 External Mic/Line-in (nid=6): move to as=5 seq=0 to avoid duplicate pin with Digital Mic (nid=8)</string>
+					<string>CS4213 External Mic (nid=6): share ADC 3 with Internal Mic (nid=7) via as=4 seq=15</string>
 					<key>Config</key>
-					<string>0x00811050</string>
+					<string>0x00a1104f</string>
 					<key>Node</key>
 					<integer>6</integer>
+				</dict>
+				<dict>
+					<key>Codec</key>
+					<integer>0</integer>
+					<key>Comment</key>
+					<string>CS4213 Internal Analog Mic (nid=7): set misc=1 (0x90a00140) as defaultPin=0 on ADC 3</string>
+					<key>Config</key>
+					<string>0x90a00140</string>
+					<key>Node</key>
+					<integer>7</integer>
+				</dict>
+				<dict>
+					<key>Codec</key>
+					<integer>0</integer>
+					<key>Comment</key>
+					<string>CS4213 unused Digital Mic (nid=8): disable so it does not steal ADC 3 from nid=7/nid=6</string>
+					<key>Config</key>
+					<string>0x411111f0</string>
+					<key>Enable</key>
+					<string>0</string>
+					<key>Node</key>
+					<integer>8</integer>
 				</dict>
 			</array>
 			<key>Noise</key>
@@ -160,9 +182,9 @@
 				<key>Rec</key>
 				<integer>95</integer>
 				<key>iGain</key>
-				<integer>0</integer>
+				<integer>90</integer>
 				<key>iMix</key>
-				<integer>95</integer>
+				<integer>0</integer>
 			</dict>
 			<key>NodesToPatch</key>
 			<array/>
