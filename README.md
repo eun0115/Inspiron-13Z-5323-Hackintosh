@@ -66,7 +66,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Component | Status | Remarks |
 |---|---|---|
 | Keyboard | ✅ | Working (`VoodooPS2Keyboard.kext`) |
-| ALPS V5 Touchpad | ⚠️ | Working in PS/2 mouse mode (`VoodooPS2Mouse.kext` — smooth cursor & left/right buttons; no multitouch gestures) |
+| ALPS V5 Touchpad | ⚠️ | Working smoothly in PS/2 mouse mode (`VoodooPS2Mouse.kext` tuned with `ForceSetResolution = true`, `ResolutionMode = 3`, `DefaultResolution = 90` — responsive cursor & left/right buttons; no multitouch gestures) |
 | USB 2.0 / USB 3.0 | ✅ | Fully mapped with hardware-specific `UTBMap.kext` (`EHC1`, `EHC2`, `XHC`) |
 | Webcam | ✅ | Working (mapped on internal USB `EHC2/PRT1`) |
 | SD Card Reader | ✅ | Working as native Built-in SD Card Reader (`RealtekCardReader.kext` v0.9.8 + `RealtekCardReaderFriend.kext` v1.0.5 + `-iosd3v3 -rtsxnopm` for Realtek RTS5129 `0BDA:0129`) |
