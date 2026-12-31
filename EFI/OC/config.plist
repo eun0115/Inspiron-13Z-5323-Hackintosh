@@ -54,6 +54,14 @@
 				<key>Path</key>
 				<string>SSDT-XOSI.aml</string>
 			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Dell Inspiron 13z 5323 brightness hotkeys (HBRT hook for EC0._Q80/_Q81 -&gt; PS2K 0x0406/0x0405)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-FNKEYS.aml</string>
+			</dict>
 		</array>
 		<key>Delete</key>
 		<array>
