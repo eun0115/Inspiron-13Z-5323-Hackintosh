@@ -868,9 +868,9 @@
 				<key>BundlePath</key>
 				<string>VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Mouse.kext</string>
 				<key>Comment</key>
-				<string></string>
+				<string>Disabled: ApplePS2Mouse::probe (score 100) runs after ALPS (score 1500) and sends 0xE9, breaking Dolphin V5 0xEA+0xEA absolute-mode knock</string>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/VoodooPS2Mouse</string>
 				<key>MaxKernel</key>
