@@ -926,7 +926,7 @@
 			<key>PanicNoKextDump</key>
 			<true/>
 			<key>PowerTimeoutKernelPanic</key>
-			<true/>
+			<false/>
 			<key>ProvideCurrentCpuInfo</key>
 			<false/>
 			<key>SetApfsTrimTimeout</key>
@@ -1076,7 +1076,7 @@
 				Rg==
 				</data>
 				<key>boot-args</key>
-				<string>-v debug=0x100 keepsyms=1 ipc_control_port_options=0</string>
+				<string>-v debug=0x100 keepsyms=1 ipc_control_port_options=0 -itlawdloff -itlwmrfkillpower</string>
 				<key>csr-active-config</key>
 				<data>
 				AwoAAA==
