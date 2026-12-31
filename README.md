@@ -58,7 +58,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 |---|---|---|
 | Internal Speakers | ✅ | Working (`VoodooHDA_BL.kext` v3.7.1 with CS4213 `NodesToPatch` + `layout-id = 28` for EAPD verb) |
 | Headphone Jack | ✅ | Working (auto-switches with internal speakers via shared DAC `nid=2`) |
-| Internal Microphone | 🔄 | Configured via `nid=7` (analog mic) + `nid=6` (external mic) on ADC `nid=3`, `iGain=90` |
+| Internal Microphone | ✅ | Working (`VoodooHDA_BL.kext` v3.7.1 via stereo digital mic `nid=8` + external mic `nid=6` on ADC `nid=3`, `iGain=90`) |
 
 ### Peripherals
 
@@ -67,7 +67,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Keyboard | ✅ | Working (`VoodooPS2Keyboard.kext`) |
 | ALPS V5 Touchpad | ⚠️ | Working in PS/2 mouse mode (`VoodooPS2Mouse.kext` — smooth cursor & left/right buttons; no multitouch gestures) |
 | USB 2.0 / USB 3.0 | ✅ | Fully mapped with hardware-specific `UTBMap.kext` (`EHC1`, `EHC2`, `XHC`) |
-| Webcam | ❓ | Mapped on internal USB (`EHC2/PRT1`), needs testing |
+| Webcam | ✅ | Working (mapped on internal USB `EHC2/PRT1`) |
 | SD Card Reader | ❓ | Realtek USB2.0-CRW (`0BDA:0129`) on internal USB, needs testing |
 
 ### Power Management
@@ -94,7 +94,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 
 The following unused or incompatible components were removed from this EFI to improve boot speed and stability:
 
-- **`AppleALC.kext`**: Replaced with `VoodooHDA_BL.kext` v3.7.1 (with `AppleHDAController` disabled in `Kernel -> Block` and custom `NodesToPatch` for `nid=4`/`nid=5`/`nid=6` so Speakers and Headphones share CS4213's single DAC `nid=2`), as AppleALC's legacy CS4213 binary patches fail against Sequoia 15.6's `AppleHDA 600.2`.
+- **`AppleALC.kext`**: Replaced with `VoodooHDA_BL.kext` v3.7.1 (with `AppleHDAController` disabled in `Kernel -> Block` and custom `NodesToPatch` for `nid=4`/`nid=5`/`nid=6`/`nid=8` so Speakers/Headphones share DAC `nid=2` and Internal Digital Mic/External Mic share ADC `nid=3`), as AppleALC's legacy CS4213 binary patches fail against Sequoia 15.6's `AppleHDA 600.2`.
 - **`AirportItlwm.kext`, `IOSkywalkFamily.kext`, `IO80211FamilyLegacy.kext` (`AirPortBrcmNIC.kext`), and `IOSkywalkFamily` Kernel Block**: Replaced with `itlwm.kext` + HeliPort because Sequoia's wireless stack requires OCLP Modern Wireless framework patches that `OCLP-X` does not apply for Intel cards.
 - **`VoodooI2C.kext` (`VoodooI2CServices`, `VoodooGPIO`, `VoodooInput`), `AlpsHID.kext`, and `-vi2c-force-polling`**: Removed because the Inspiron 13Z 5323 uses a PS/2 touchpad (`DLL055B`), not I2C.
 - **`VoodooPS2Trackpad.kext` and `VoodooInput.kext`**: Removed because `ApplePS2ALPSGlidePoint` drops bare PS/2 packets on ALPS V5 Dolphin hardware, causing cursor freezes and unresponsive physical buttons. Replaced by `VoodooPS2Mouse.kext`.
