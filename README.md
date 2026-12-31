@@ -39,7 +39,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Intel HD 4000 | ⚠️ | Working with OCLP / OCLP-X Post-Install Root Patches |
 | Graphics Acceleration | ⚠️ | Metal 2 (1536 MB VRAM), OCLP / OCLP-X Root Patches required |
 | Internal Display | ✅ | Working (`1366x768`) |
-| Brightness Control | ✅ | `SSDT-PNLF.aml` + `BrightnessKeys.kext` loaded |
+| Brightness Control | ✅ | Working natively via F4/F5 (`SSDT-PNLF.aml` + `SSDT-FNKEYS.aml` hooking `HBRT` inside `EC0._Q80/_Q81` → `PS2K` `0x0406`/`0x0405`, zero DSDT renames) |
 | HDMI Output | ✅ | Working (video + audio via Intel HD 4000 / `VoodooHDA_BL.kext` Codec #3) |
 | CPU Power Management | ✅ | Custom `SSDT-PM.aml` (`\_PR.CPU0`..`CPU3`, 800–1800 MHz) + `AppleIntelCPUPowerManagement` + `ASPP-Override.kext` (`ACPI_SMC_PlatformPlugin` with `MacBookAir4,2` 17W ULV CPU/GPU stepper & `ringFreqTables`, fixes 800 MHz Sequoia lock and enables `C7` idle + PCIe ASPM) |
 
@@ -65,7 +65,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 
 | Component | Status | Remarks |
 |---|---|---|
-| Keyboard | ✅ | Working (`VoodooPS2Keyboard.kext`) |
+| Keyboard | ✅ | Working (`VoodooPS2Keyboard.kext` — F4/F5 brightness, F8–F10 media playback, F11/F12 volume) |
 | ALPS V5 Touchpad | ✅ | Working natively via `VoodooPS2Trackpad.kext` 2.3.8 + `VoodooInput.kext` 1.1.7 (cursor, two-finger scrolling, tap-to-click, right-click; `VoodooPS2Mouse.kext` disabled so its `0xE9` probe doesn't break Dolphin V5's double-`0xEA` absolute-mode knock, plus OpenCore `Kernel -> Patch` fixes for physical scaling and quick-tap frame drops) |
 | USB 2.0 / USB 3.0 | ✅ | Fully mapped with hardware-specific `UTBMap.kext` (`EHC1`, `EHC2`, `XHC`) |
 | Webcam | ✅ | Working (mapped on internal USB `EHC2/PRT1`) |
