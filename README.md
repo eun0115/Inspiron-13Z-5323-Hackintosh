@@ -56,7 +56,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 
 | Component | Status | Remarks |
 |---|---|---|
-| Internal Speakers | ✅ | Working (`AppleALC.kext`, `layout-id = 28`) |
+| Internal Speakers | ✅ | Working (`VoodooHDA_BL.kext` v3.7.1 with CS4213 `NodesToPatch` + `layout-id = 28` for EAPD verb) |
 | Headphone Jack | ❓ | Needs testing |
 | Internal Microphone | ❓ | Needs testing |
 
@@ -94,6 +94,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 
 The following unused or incompatible components were removed from this EFI to improve boot speed and stability:
 
+- **`AppleALC.kext`**: Replaced with `VoodooHDA_BL.kext` v3.7.1 (with `AppleHDAController` disabled in `Kernel -> Block` and custom `NodesToPatch` for `nid=4`/`nid=5`/`nid=6` so Speakers and Headphones share CS4213's single DAC `nid=2`), as AppleALC's legacy CS4213 binary patches fail against Sequoia 15.6's `AppleHDA 600.2`.
 - **`AirportItlwm.kext`, `IOSkywalkFamily.kext`, `IO80211FamilyLegacy.kext` (`AirPortBrcmNIC.kext`), and `IOSkywalkFamily` Kernel Block**: Replaced with `itlwm.kext` + HeliPort because Sequoia's wireless stack requires OCLP Modern Wireless framework patches that `OCLP-X` does not apply for Intel cards.
 - **`VoodooI2C.kext` (`VoodooI2CServices`, `VoodooGPIO`, `VoodooInput`), `AlpsHID.kext`, and `-vi2c-force-polling`**: Removed because the Inspiron 13Z 5323 uses a PS/2 touchpad (`DLL055B`), not I2C.
 - **`VoodooPS2Trackpad.kext` and `VoodooInput.kext`**: Removed because `ApplePS2ALPSGlidePoint` drops bare PS/2 packets on ALPS V5 Dolphin hardware, causing cursor freezes and unresponsive physical buttons. Replaced by `VoodooPS2Mouse.kext`.
@@ -111,6 +112,7 @@ The following unused or incompatible components were removed from this EFI to im
 - [Acidanthera](https://github.com/acidanthera)
 - [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) / [OCLP-X](https://github.com/JeoJay127/OCLP-X)
 - [OpenIntelWireless](https://github.com/OpenIntelWireless) (`itlwm` & `HeliPort`)
+- [CloverHackyColor/VoodooHDA](https://github.com/CloverHackyColor/VoodooHDA) (`VoodooHDA_BL` v3.7.1)
 - [USBToolBox](https://github.com/USBToolBox)
 - [Dortania](https://dortania.github.io/)
 - [serdeliuk](https://github.com/serdeliuk/13z-5323-hackint0sh)
