@@ -47,7 +47,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 
 | Component | Status | Remarks |
 |---|---|---|
-| Ethernet | ✅ | Working (`AtherosE2200Ethernet.kext`) |
+| Ethernet | ✅ | Working (`AtherosE2200Ethernet.kext`, marked `built-in` as `en0` with synced SMBIOS `ROM` for iServices) |
 | Wi-Fi | ✅ | Working **natively** via `ForbiddenItlwm.kext` (`0.8.0-alpha.2`, Sequoia native on stock `IO80211Family`/`IOSkywalkFamily` — no HeliPort or OCLP Wi-Fi root patches needed; includes OpenCore `Kernel -> Patch` keeping BSD MAC synced with `iwn-2030` hardware + `-itlawdloff -itlwmrfkillpower`) |
 | Bluetooth | ✅ | Working including Bluetooth A2DP audio (`BlueToolFixup.kext` v2.7.2 + `-btlfxboardid -btlfxallowanyaddr` for CSR-based Intel Centrino `8087:07DA` on internal USB `EHC1/PRT1`) |
 | AirDrop | ❌ | Not supported on Intel Centrino Wireless-N 2230 (`iwn` 2.4 GHz card) |
@@ -66,7 +66,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Component | Status | Remarks |
 |---|---|---|
 | Keyboard | ✅ | Working (`VoodooPS2Keyboard.kext`) |
-| ALPS V5 Touchpad | ⚠️ | Working smoothly in PS/2 mouse mode (`VoodooPS2Mouse.kext` tuned with `ForceSetResolution = true`, `ResolutionMode = 3`, `DefaultResolution = 90` — responsive cursor & left/right buttons; no multitouch gestures) |
+| ALPS V5 Touchpad | ✅ | Working natively via `VoodooPS2Trackpad.kext` 2.3.8 + `VoodooInput.kext` 1.1.7 (cursor, two-finger scrolling, tap-to-click, right-click; `VoodooPS2Mouse.kext` disabled so its `0xE9` probe doesn't break Dolphin V5's double-`0xEA` absolute-mode knock, plus OpenCore `Kernel -> Patch` fixes for physical scaling and quick-tap frame drops) |
 | USB 2.0 / USB 3.0 | ✅ | Fully mapped with hardware-specific `UTBMap.kext` (`EHC1`, `EHC2`, `XHC`) |
 | Webcam | ✅ | Working (mapped on internal USB `EHC2/PRT1`) |
 | SD Card Reader | ✅ | Working as native Built-in SD Card Reader (`RealtekCardReader.kext` v0.9.8 + `RealtekCardReaderFriend.kext` v1.0.5 + `-iosd3v3 -rtsxnopm` for Realtek RTS5129 `0BDA:0129`) |
@@ -99,15 +99,15 @@ The following unused or incompatible components were removed from this EFI to im
 - **`AppleALC.kext`**: Replaced with `VoodooHDA_BL.kext` v3.7.1 (with `AppleHDAController` disabled in `Kernel -> Block` and custom `NodesToPatch` for `nid=4`/`nid=5`/`nid=6`/`nid=8` so Speakers/Headphones share DAC `nid=2` and Internal Digital Mic/External Mic share ADC `nid=3`), as AppleALC's legacy CS4213 binary patches fail against Sequoia 15.6's `AppleHDA 600.2`.
 - **`itlwm.kext`, legacy `AirportItlwm.kext`, `IOSkywalkFamily.kext`, `IO80211FamilyLegacy.kext`, and `IOSkywalkFamily` Kernel Block**: Replaced with native Sequoia **`ForbiddenItlwm.kext` (`0.8.0-alpha.2`)**, which runs directly on stock macOS Sequoia `IO80211Family` + `IOSkywalkFamily` without OCLP Modern Wireless root patches or HeliPort. Includes a targeted `Kernel -> Patch` on `AirportItlwm::setHardwareAddress` so macOS Sequoia's MAC randomization cannot desync BSD `en4` from the `iwn-2030` hardware RX filter.
 - **`VoodooI2C.kext` (`VoodooI2CServices`, `VoodooGPIO`, `VoodooInput`), `AlpsHID.kext`, and `-vi2c-force-polling`**: Removed because the Inspiron 13Z 5323 uses a PS/2 touchpad (`DLL055B`), not I2C.
-- **`VoodooPS2Trackpad.kext` and `VoodooInput.kext`**: Removed because `ApplePS2ALPSGlidePoint` drops bare PS/2 packets on ALPS V5 Dolphin hardware, causing cursor freezes and unresponsive physical buttons. Replaced by `VoodooPS2Mouse.kext`.
+- **`VoodooPS2Mouse.kext`**: Disabled in `config.plist` because `ApplePS2Mouse::probe()` (score `100`) runs after `ApplePS2ALPSGlidePoint::probe()` (score `1500`) and sends `0xE9`, breaking the ALPS V5 Dolphin `0xEA, 0xEA, 0xF3 0x64, 0xF3 0x28` absolute-mode knock. Disabling it restores native ALPS V5 multitouch via `VoodooPS2Trackpad.kext` + `VoodooInput.kext`.
 - **`SMCDellSensors.kext`, `SMCLightSensor.kext`, and `SMCSuperIO.kext`**: Removed (`SMCDellSensors` causes Dell SMM boot stalls, `SMCSuperIO` is desktop-only, and this laptop has no ambient light sensor).
 - **`UTBDefault.kext`**: Replaced with a hardware-specific `UTBMap.kext` mapped on this machine.
 
 ## Known Issues
 
 - Intel HD 4000 requires OCLP / OCLP-X root patches on macOS Sequoia (re-run Post-Install Root Patch after macOS updates).
-- ALPS V5 Dolphin touchpad runs in basic PS/2 mouse mode (no multi-finger trackpad gestures).
 - AirDrop is not supported on the Intel Centrino Wireless-N 2230 (2.4 GHz `iwn` card).
+- ALPS V5 Dolphin hardware is semi-MT (`INPUT_PROP_SEMI_MT`), so 1-finger tracking, tap-to-click, and 2-finger scrolling work natively, while continuous 3+ finger pinch/swipe precision is hardware-limited.
 
 ## Credits
 
