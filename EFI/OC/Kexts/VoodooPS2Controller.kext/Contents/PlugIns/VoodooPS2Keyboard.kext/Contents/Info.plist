@@ -295,6 +295,7 @@
 						<string>e028=0;disable discrete trackpad toggle</string>
 						<string>e01e=e037;Map Dell F3 (0xE01E) to VoodooPS2 touchpad toggle</string>
 						<string>e037=e01e;Prevent PrtSc from toggling touchpad</string>
+						<string>e008=0;Disable Dell F2 Wi-Fi scancode (otherwise mapped to Samsung BRIGHTNESS_UP)</string>
 					</array>
 					<key>HIDF12EjectDelay</key>
 					<integer>250</integer>
