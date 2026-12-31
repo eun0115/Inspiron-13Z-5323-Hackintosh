@@ -107,7 +107,7 @@
 					<key>Codec</key>
 					<integer>0</integer>
 					<key>Comment</key>
-					<string>CS4213 External Mic (nid=6): share ADC 3 with Internal Mic (nid=7) via as=4 seq=15</string>
+					<string>CS4213 External Mic (nid=6): share ADC 3 with Internal Digital Mic (nid=8) via as=4 seq=15</string>
 					<key>Config</key>
 					<string>0x00a1104f</string>
 					<key>Node</key>
@@ -117,9 +117,11 @@
 					<key>Codec</key>
 					<integer>0</integer>
 					<key>Comment</key>
-					<string>CS4213 Internal Analog Mic (nid=7): set misc=1 (0x90a00140) as defaultPin=0 on ADC 3</string>
+					<string>CS4213 unwired Analog Mic (nid=7): disable (produced silence even when active/unmuted on ADC 3)</string>
 					<key>Config</key>
-					<string>0x90a00140</string>
+					<string>0x411111f0</string>
+					<key>Enable</key>
+					<string>0</string>
 					<key>Node</key>
 					<integer>7</integer>
 				</dict>
@@ -127,11 +129,9 @@
 					<key>Codec</key>
 					<integer>0</integer>
 					<key>Comment</key>
-					<string>CS4213 unused Digital Mic (nid=8): disable so it does not steal ADC 3 from nid=7/nid=6</string>
+					<string>CS4213 Internal Digital Mic (nid=8): set misc=1 as=4 seq=0 (0x90a60140) as defaultPin=0 on ADC 3</string>
 					<key>Config</key>
-					<string>0x411111f0</string>
-					<key>Enable</key>
-					<string>0</string>
+					<string>0x90a60140</string>
 					<key>Node</key>
 					<integer>8</integer>
 				</dict>
