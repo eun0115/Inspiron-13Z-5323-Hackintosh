@@ -49,7 +49,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 |---|---|---|
 | Ethernet | ✅ | Working (`AtherosE2200Ethernet.kext`) |
 | Wi-Fi | ✅ | Working **natively** via `ForbiddenItlwm.kext` (`0.8.0-alpha.2`, Sequoia native on stock `IO80211Family`/`IOSkywalkFamily` — no HeliPort or OCLP Wi-Fi root patches needed; includes OpenCore `Kernel -> Patch` keeping BSD MAC synced with `iwn-2030` hardware + `-itlawdloff -itlwmrfkillpower`) |
-| Bluetooth | ❌ | Disabled (not configured; previously caused bootloops) |
+| Bluetooth | ✅ | Working (`BlueToolFixup.kext` v2.7.2 + `-btlfxboardid -btlfxallowanyaddr` for CSR-based Intel Centrino `8087:07DA` on internal USB `EHC1/PRT1`) |
 | AirDrop | ❌ | Not supported on Intel Centrino Wireless-N 2230 (`iwn` 2.4 GHz card) |
 
 ### Audio
@@ -107,7 +107,7 @@ The following unused or incompatible components were removed from this EFI to im
 
 - Intel HD 4000 requires OCLP / OCLP-X root patches on macOS Sequoia (re-run Post-Install Root Patch after macOS updates).
 - ALPS V5 Dolphin touchpad runs in basic PS/2 mouse mode (no multi-finger trackpad gestures).
-- Bluetooth and AirDrop are currently not enabled.
+- AirDrop is not supported on the Intel Centrino Wireless-N 2230 (2.4 GHz `iwn` card).
 
 ## Credits
 
