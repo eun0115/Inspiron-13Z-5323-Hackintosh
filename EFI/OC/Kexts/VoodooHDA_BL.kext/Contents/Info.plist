@@ -97,6 +97,16 @@
 					<key>Codec</key>
 					<integer>0</integer>
 					<key>Comment</key>
+					<string>CS4213 Internal Speaker (nid=5): set misc=1 (0x90170120) so VoodooHDA sets defaultPin=0 instead of clobbering hpredir</string>
+					<key>Config</key>
+					<string>0x90170120</string>
+					<key>Node</key>
+					<integer>5</integer>
+				</dict>
+				<dict>
+					<key>Codec</key>
+					<integer>0</integer>
+					<key>Comment</key>
 					<string>CS4213 External Mic/Line-in (nid=6): move to as=5 seq=0 to avoid duplicate pin with Digital Mic (nid=8)</string>
 					<key>Config</key>
 					<string>0x00811050</string>
