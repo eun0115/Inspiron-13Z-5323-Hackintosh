@@ -437,11 +437,6 @@
 				<key>layout-id</key>
 				<integer>28</integer>
 			</dict>
-			<key>PciRoot(0x0)/Pci(0x1c,0x0)/Pci(0x0,0x0)</key>
-			<dict>
-				<key>IOName</key>
-				<string>pci14e4,43a0</string>
-			</dict>
 			<key>PciRoot(0x0)/Pci(0x2,0x0)</key>
 			<dict>
 				<key>AAPL,ig-platform-id</key>
@@ -497,71 +492,17 @@
 				<key>Arch</key>
 				<string>Any</string>
 				<key>BundlePath</key>
-				<string>LegacyWiFiCompat.kext</string>
+				<string>ForbiddenItlwm.kext</string>
 				<key>Comment</key>
-				<string>OCLP LegacyWiFiCompat v1.0.0 (Lilu plugin bridging IO80211FamilyLegacy on Sonoma/Sequoia)</string>
+				<string>Native macOS Sequoia Wi-Fi for Intel Centrino 2230 (ForbiddenItlwm 0.8.0-alpha.2, uses stock IOSkywalkFamily)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
-				<string>Contents/MacOS/LegacyWiFiCompat</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string>23.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>Any</string>
-				<key>BundlePath</key>
-				<string>IOSkywalkFamily.kext</string>
-				<key>Comment</key>
-				<string>OCLP IOSkywalkFamily v1.2.1</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/IOSkywalkFamily</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string>23.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>Any</string>
-				<key>BundlePath</key>
-				<string>IO80211FamilyLegacy.kext</string>
-				<key>Comment</key>
-				<string>OCLP IO80211FamilyLegacy v1.0.1</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/IO80211FamilyLegacy</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string>23.0.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>Any</string>
-				<key>BundlePath</key>
-				<string>AirportItlwm.kext</string>
-				<key>Comment</key>
-				<string>Intel Centrino Wireless-N 2230 native Wi-Fi (Ventura v2.3.0 with LQM fix via LegacyWiFiCompat)</string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/AirportItlwm</string>
+				<string>Contents/MacOS/ForbiddenItlwm</string>
 				<key>MaxKernel</key>
 				<string>24.99.99</string>
 				<key>MinKernel</key>
-				<string>23.0.0</string>
+				<string>24.0.0</string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -571,7 +512,7 @@
 				<key>BundlePath</key>
 				<string>itlwm.kext</string>
 				<key>Comment</key>
-				<string>Intel Centrino Wireless-N 2230 fallback (disabled while testing AirportItlwm)</string>
+				<string>Intel Centrino Wireless-N 2230 fallback (disabled while testing ForbiddenItlwm)</string>
 				<key>Enabled</key>
 				<false/>
 				<key>ExecutablePath</key>
@@ -925,22 +866,6 @@
 				<string></string>
 				<key>Strategy</key>
 				<string>Disable</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>Comment</key>
-				<string>Allow IOSkywalk Downgrade for LegacyWiFiCompat + AirportItlwm</string>
-				<key>Enabled</key>
-				<true/>
-				<key>Identifier</key>
-				<string>com.apple.iokit.IOSkywalkFamily</string>
-				<key>MaxKernel</key>
-				<string></string>
-				<key>MinKernel</key>
-				<string>23.0.0</string>
-				<key>Strategy</key>
-				<string>Exclude</string>
 			</dict>
 		</array>
 		<key>Emulate</key>
