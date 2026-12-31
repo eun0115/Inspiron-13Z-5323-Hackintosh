@@ -77,7 +77,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 |---|---|---|
 | Battery Indicator | ✅ | Accurate (`SMCBatteryManager.kext` + `ECEnabler.kext`) |
 | Sleep | ✅ | Working (full S3 sleep with pulsing power LED; takes ~15s `darkwakelinger` on AC after disabling `powernap`/`womp`) |
-| Wake | ⚠️ | Wakes cleanly via Power Button (or opening lid); PS/2 keyboard/touchpad do not wake from S3 |
+| Wake | ✅ | Working via Power Button, opening lid (`LID0`), or external USB (Dell EC does not wire S3 wake to built-in PS/2 keyboard/touchpad) |
 | Shutdown | ✅ | Working |
 | Restart | ✅ | Working |
 
