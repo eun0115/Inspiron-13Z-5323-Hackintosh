@@ -69,7 +69,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | ALPS V5 Touchpad | ⚠️ | Working in PS/2 mouse mode (`VoodooPS2Mouse.kext` — smooth cursor & left/right buttons; no multitouch gestures) |
 | USB 2.0 / USB 3.0 | ✅ | Fully mapped with hardware-specific `UTBMap.kext` (`EHC1`, `EHC2`, `XHC`) |
 | Webcam | ✅ | Working (mapped on internal USB `EHC2/PRT1`) |
-| SD Card Reader | ❓ | Realtek USB2.0-CRW (`0BDA:0129`) on internal USB, needs testing |
+| SD Card Reader | ✅ | Working as native Built-in SD Card Reader (`RealtekCardReader.kext` v0.9.8 + `RealtekCardReaderFriend.kext` v1.0.5 for Realtek RTS5129 `0BDA:0129`) |
 
 ### Power Management
 
@@ -115,6 +115,7 @@ The following unused or incompatible components were removed from this EFI to im
 - [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) / [OCLP-X](https://github.com/JeoJay127/OCLP-X)
 - [OpenIntelWireless](https://github.com/OpenIntelWireless) (`itlwm`) & [retropineaple/ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) (native Sequoia Wi-Fi)
 - [CloverHackyColor/VoodooHDA](https://github.com/CloverHackyColor/VoodooHDA) (`VoodooHDA_BL` v3.7.1)
+- [0xFireWolf](https://github.com/0xFireWolf) (`RealtekCardReader` & `RealtekCardReaderFriend`)
 - [USBToolBox](https://github.com/USBToolBox)
 - [Dortania](https://dortania.github.io/)
 - [serdeliuk](https://github.com/serdeliuk/13z-5323-hackint0sh)
