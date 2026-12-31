@@ -41,7 +41,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Internal Display | ✅ | Working (`1366x768`) |
 | Brightness Control | ✅ | `SSDT-PNLF.aml` + `BrightnessKeys.kext` loaded |
 | HDMI Output | ❓ | Needs testing |
-| CPU Power Management | ✅ | Custom `SSDT-PM.aml` (`\_PR.CPU0`..`CPU3`, 800–1800 MHz) + `AppleIntelCPUPowerManagement` |
+| CPU Power Management | ✅ | Custom `SSDT-PM.aml` (`\_PR.CPU0`..`CPU3`, 800–1800 MHz) + `AppleIntelCPUPowerManagement` + `ASPP-Override.kext` (`ACPI_SMC_PlatformPlugin`, fixes 800 MHz Sequoia lock) |
 
 ### Connectivity
 
