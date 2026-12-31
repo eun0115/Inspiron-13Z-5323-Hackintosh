@@ -39,7 +39,7 @@ An OpenCore EFI configuration for the **Dell Inspiron 13Z 5323** (macOS-only set
 | Intel HD 4000 | ⚠️ | Working with OCLP / OCLP-X Post-Install Root Patches |
 | Graphics Acceleration | ⚠️ | Metal 2 (1536 MB VRAM), OCLP / OCLP-X Root Patches required |
 | Internal Display | ✅ | Working (`1366x768`) |
-| Brightness Control | ✅ | Working natively via F4/F5 (`SSDT-PNLF.aml` + `SSDT-FNKEYS.aml` hooking `HBRT` inside `EC0._Q80/_Q81` → `PS2K` `0x0406`/`0x0405`, zero DSDT renames) |
+| Brightness Control | ✅ | Working natively via F4/F5 (`SSDT-PNLF.aml` + `SSDT-FNKEYS.aml` replacing `EC0._Q80/_Q81` → `PS2K` `0x0406`/`0x0405` and restoring Dell CMOS `BRGA`/`BRGD` so BIOS never goes dim) |
 | HDMI Output | ✅ | Working (video + audio via Intel HD 4000 / `VoodooHDA_BL.kext` Codec #3) |
 | CPU Power Management | ✅ | Custom `SSDT-PM.aml` (`\_PR.CPU0`..`CPU3`, 800–1800 MHz) + `AppleIntelCPUPowerManagement` + `ASPP-Override.kext` (`ACPI_SMC_PlatformPlugin` with `MacBookAir4,2` 17W ULV CPU/GPU stepper & `ringFreqTables`, fixes 800 MHz Sequoia lock and enables `C7` idle + PCIe ASPM) |
 

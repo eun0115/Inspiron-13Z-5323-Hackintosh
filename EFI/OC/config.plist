@@ -56,7 +56,7 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
-				<string>Dell Inspiron 13z 5323 hotkeys: F4/F5 brightness (HBRT) + disable F2 Wi-Fi RF-kill (_Q8C/_Q9F)</string>
+				<string>Dell Inspiron 13z 5323 hotkeys: F4/F5 brightness (_Q80/_Q81) + BIOS CMOS brightness restore (BRGA/BRGD) + disable F2 Wi-Fi (_Q8C/_Q9F)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>Path</key>
@@ -397,6 +397,84 @@
 				<key>Replace</key>
 				<data>
 				WFE5RgA=
+				</data>
+				<key>ReplaceMask</key>
+				<data>
+				</data>
+				<key>Skip</key>
+				<integer>0</integer>
+				<key>TableLength</key>
+				<integer>0</integer>
+				<key>TableSignature</key>
+				<data>
+				RFNEVA==
+				</data>
+			</dict>
+			<dict>
+				<key>Base</key>
+				<string></string>
+				<key>BaseSkip</key>
+				<integer>0</integer>
+				<key>Comment</key>
+				<string>EC0._Q80 to XQ80 (F5 Brightness Up without CMOS BRGA/BRGD clobber in SSDT-FNKEYS)</string>
+				<key>Count</key>
+				<integer>1</integer>
+				<key>Enabled</key>
+				<true/>
+				<key>Find</key>
+				<data>
+				X1E4MAA=
+				</data>
+				<key>Limit</key>
+				<integer>0</integer>
+				<key>Mask</key>
+				<data>
+				</data>
+				<key>OemTableId</key>
+				<data>
+				</data>
+				<key>Replace</key>
+				<data>
+				WFE4MAA=
+				</data>
+				<key>ReplaceMask</key>
+				<data>
+				</data>
+				<key>Skip</key>
+				<integer>0</integer>
+				<key>TableLength</key>
+				<integer>0</integer>
+				<key>TableSignature</key>
+				<data>
+				RFNEVA==
+				</data>
+			</dict>
+			<dict>
+				<key>Base</key>
+				<string></string>
+				<key>BaseSkip</key>
+				<integer>0</integer>
+				<key>Comment</key>
+				<string>EC0._Q81 to XQ81 (F4 Brightness Down without CMOS BRGA/BRGD clobber in SSDT-FNKEYS)</string>
+				<key>Count</key>
+				<integer>1</integer>
+				<key>Enabled</key>
+				<true/>
+				<key>Find</key>
+				<data>
+				X1E4MQA=
+				</data>
+				<key>Limit</key>
+				<integer>0</integer>
+				<key>Mask</key>
+				<data>
+				</data>
+				<key>OemTableId</key>
+				<data>
+				</data>
+				<key>Replace</key>
+				<data>
+				WFE4MQA=
 				</data>
 				<key>ReplaceMask</key>
 				<data>
